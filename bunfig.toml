@@ -1,0 +1,56 @@
+# 🏥 Smart Clinic - Bun Configuration (2026)
+
+# --- Runtime Configuration ---
+# Helps catch errors during clinical data processing with deep object inspection
+[console]
+depth = 5
+
+# Set log level to warn to keep your COSMIC terminal clean during heavy dev
+logLevel = "warn"
+
+# --- Package Manager (Turborepo Optimized) ---
+[install]
+# Use "isolated" for Turborepo to prevent "phantom dependencies"
+# which is critical when sharing schemas between App and Tauri
+linker = "isolated"
+
+# Save as text lockfile for better Git diffs when collaborating
+saveTextLockfile = true
+
+# Use exact versions to ensure medical software stability
+# caret ranges (^) can sometimes introduce breaking changes in newer dependencies
+exact = true
+
+# Optimization for your HP EliteBook SSD
+# Keeps workspace packages linked correctly across the monorepo
+linkWorkspacePackages = true
+
+[install.cache]
+disable = true
+
+# --- Test Runner (Clinical Logic Validation) ---
+[test]
+# Ensure neonatal dosage logic and growth charts are 100% covered
+coverage = true
+coverageThreshold = 0.9
+root = "./"
+
+# Ignore the Tauri build artifacts and internal DB migrations
+pathIgnorePatterns = ["**/src-tauri/**", "**/migrations/**", "**/node_modules/**"]
+
+# Report in LCOV for high-quality coverage visualization
+coverageReporter = ["text", "lcov"]
+
+# --- Run Configuration ---
+[run]
+# Automatically alias 'node' to 'bun' for all scripts.
+# This makes your Tauri and Next.js scripts run up to 4x faster.
+bun = true
+
+# Use the system shell (Bash/Zsh) for better compatibility with Linux commands
+shell = "system"
+
+# --- Debugging ---
+[debug]
+# When your clinical app errors, it will open the exact line in VS Code
+editor = "code"

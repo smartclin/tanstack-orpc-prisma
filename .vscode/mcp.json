@@ -1,0 +1,41 @@
+{
+  "servers": {
+    "better-auth": {
+      "type": "http",
+      "url": "https://mcp.inkeep.com/better-auth/mcp"
+    },
+    "better-t-stack": {
+      "args": [
+        "create-better-t-stack@latest",
+        "mcp"
+      ],
+      "command": "bunx"
+    },
+    "context7": {
+      "args": [
+        "-y",
+        "@upstash/context7-mcp"
+      ],
+      "command": "npx"
+    },
+    "Prisma-Local": {
+      "args": [
+        "-y",
+        "prisma",
+        "mcp"
+      ],
+      "command": "npx"
+    },
+    "Prisma-Remote": {
+      "url": "https://mcp.prisma.io/mcp"
+    },
+    "shadcn": {
+      "args": [
+        "-y",
+        "shadcn@latest",
+        "mcp"
+      ],
+      "command": "npx"
+    }
+  }
+}
